@@ -18,10 +18,10 @@ def main():
     #Variables to be called in loop
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
-    asteroid = pygame.sprite.Group()
+    asteroids = pygame.sprite.Group()
     AsteroidField.containers = (updatable)
     Player.containers = (updatable, drawable)
-    Asteroid.containers = (asteroid, updatable, drawable)
+    Asteroid.containers = (asteroids, updatable, drawable)
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     black = (0, 0, 0)
     running = True
@@ -40,6 +40,10 @@ def main():
             entry.draw(screen)
         updatable.update(dt)
         pygame.display.flip()
+        for asteroid in asteroids:
+            if player.collision(asteroid):
+                print("Game Over!")
+                exit()
         dt = clock.tick(60) / 1000
         
 
