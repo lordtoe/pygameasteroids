@@ -45,6 +45,10 @@ def main():
         updatable.update(dt)
         pygame.display.flip()
         for asteroid in asteroids:
+            for shot in shots:
+                if shot.collision(asteroid):
+                    asteroid.kill()
+                    shot.kill()
             if player.collision(asteroid):
                 print("Game Over!")
                 exit()
